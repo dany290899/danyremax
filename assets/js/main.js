@@ -147,6 +147,13 @@
       if (big) label.textContent = big.dataset.cursor;
       cursor.classList.toggle('link-hover', !!t && !big);
     });
+    // Las vistas previas se descargan solo cuando el visitante se acerca a la lista de servicios.
+    const loadFm = () => fmImgs.forEach(im => { if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } });
+    const rowsEl = $('#rows');
+    if (rowsEl && 'IntersectionObserver' in window) {
+      const fio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { loadFm(); fio.disconnect(); } }, { rootMargin: '400px 0px' });
+      fio.observe(rowsEl);
+    } else loadFm();
     $$('.row').forEach(row => {
       row.addEventListener('pointerenter', () => { fmImgs.forEach((im, k) => im.classList.toggle('on', k === +row.dataset.img)); fm.classList.add('show'); });
       row.addEventListener('pointerleave', () => fm.classList.remove('show'));
