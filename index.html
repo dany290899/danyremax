@@ -714,7 +714,7 @@
       .socials a{width:40px;height:40px}
       .en-box .link{padding-block:10px}
       .hero-bar .hb-mid{display:none}
-      .hero-control{right:16px;bottom:68px}
+      .hero-control{right:16px;top:calc(var(--header) + 10px);bottom:auto}
       .facts{grid-template-columns:1fr}
       .fact:nth-child(odd){border-right:0;padding-right:0}
       .fact:nth-child(even){padding-left:0}
@@ -832,8 +832,10 @@
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <!-- Actualiza estas rutas al reemplazar el video o su imagen de respaldo. -->
       <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="/assets/video/dany-hero-poster.webp" aria-label="Dany Jimenez Diaz en actividad profesional">
-        <!-- Añade aquí una fuente WebM antes del MP4 si se genera esa versión. -->
-        <source src="/assets/video/dany-hero.mp4" type="video/mp4">
+        <!-- Escritorio (1280x720) primero; en celulares (<=600 px) se usa el recorte vertical central (406x720),
+             que es la única parte visible en pantalla. Un navegador que ignore "media" toma la versión de escritorio. -->
+        <source src="/assets/video/dany-hero.mp4" type="video/mp4" media="(min-width: 601px)">
+        <source src="/assets/video/dany-hero-mobile.mp4" type="video/mp4">
       </video>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="wrap hero-inner">
