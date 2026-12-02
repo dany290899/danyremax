@@ -23,6 +23,29 @@
   refreshWa();
   $('#year').textContent = new Date().getFullYear();
 
+  /* ---------- Hero video: respects motion settings and offers a pause control ---------- */
+  const heroVideo = $('#heroVideo'), heroVideoToggle = $('#heroVideoToggle');
+  if (heroVideo) {
+    const setHeroVideoState = paused => {
+      if (!heroVideoToggle) return;
+      heroVideoToggle.classList.toggle('is-paused', paused);
+      heroVideoToggle.setAttribute('aria-pressed', String(paused));
+      heroVideoToggle.setAttribute('aria-label', paused ? 'Reproducir video de fondo' : 'Pausar video de fondo');
+    };
+    if (reduce) {
+      heroVideo.pause();
+      setHeroVideoState(true);
+    } else {
+      heroVideo.play().catch(() => setHeroVideoState(true));
+    }
+    heroVideoToggle?.addEventListener('click', () => {
+      if (heroVideo.paused) heroVideo.play().then(() => setHeroVideoState(false)).catch(() => {});
+      else { heroVideo.pause(); setHeroVideoState(true); }
+    });
+    heroVideo.addEventListener('play', () => setHeroVideoState(false));
+    heroVideo.addEventListener('pause', () => setHeroVideoState(true));
+  }
+
   /* ---------- Text splitting ---------- */
   $$('[data-split]').forEach(node => {
     let i = 0;
