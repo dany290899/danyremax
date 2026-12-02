@@ -426,6 +426,7 @@
     .proj .btn:hover svg{transform:none}
 
     /* International */
+    .intl-grid .h2{margin-top:18px}
     .intl-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,4.5vw,72px);align-items:start}
     .intl-list{margin-top:28px;border-top:1px solid var(--line)}
     .intl-item{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -693,7 +694,7 @@
       .media-grid{grid-template-columns:1fr 1fr}
       .media-grid .reel:last-child{grid-column:1/-1;aspect-ratio:16/10}
       .proj-grid{grid-template-columns:1fr;max-width:540px;margin-inline:auto}
-      .proj-zoom{opacity:1;transform:none}
+      .proj-zoom{display:none}
       .d-list{grid-template-columns:1fr}
       .props.has-items,.video-grid.has-videos{grid-template-columns:1fr 1fr}
       .news{grid-template-columns:1fr 1fr}
@@ -712,7 +713,10 @@
       .hero h1 .r{margin-top:18px}
       .hero-row p{font-size:.96rem}
       .hero-ctas,.hero-ctas .btn{width:100%}
-      .hero-bar .wrap{height:56px;font-size:.66rem}
+      .hero-bar .wrap{height:56px;font-size:.7rem;letter-spacing:.12em}
+      .hero-bar .hb-pre{display:none}
+      .socials a{width:40px;height:40px}
+      .en-box .link{padding-block:10px}
       .hero-bar .hb-mid{display:none}
       .facts{grid-template-columns:1fr}
       .fact:nth-child(odd){border-right:0;padding-right:0}
@@ -737,7 +741,8 @@
       .calc-out strong{font-size:1.7rem}
       .form-grid{grid-template-columns:1fr}
       .faq-a{padding-right:0}
-      .footer-top{grid-template-columns:1fr}
+      .footer-top{grid-template-columns:1fr 1fr;gap:32px 20px}
+      .footer-top > div:first-child,.footer-top > div:last-child{grid-column:1/-1}
       .props.has-items,.video-grid.has-videos,.news{grid-template-columns:1fr}
       .news-item:nth-child(even){padding-left:0;border-left:0}
       .news-item{min-height:0;padding-right:0}
@@ -841,7 +846,7 @@
       </div>
       <div class="hero-bar fade" style="--d:1.2s">
         <div class="wrap">
-          <a href="#ecosistema">Proyectos — <strong>DAWO · VIBRA · LUMIFY</strong></a>
+          <a href="#ecosistema"><span class="hb-pre">Proyectos — </span><strong>DAWO · VIBRA · LUMIFY</strong></a>
           <a class="scroll-ind hb-mid" href="#perfil"><i></i> Desliza</a>
           <div class="socials">
             <a href="https://www.instagram.com/danyjimenezdiaz/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
