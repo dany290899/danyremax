@@ -30,13 +30,10 @@
   },
 
   "galeria": [
-    { "src": "/assets/img/galeria/portada.webp", "w": 840, "h": 1024, "alt": "Dany Jimenez Diaz con tablet, de traje" },
-    { "src": "/assets/img/galeria/inmobiliaria.webp", "w": 670, "h": 804, "alt": "Dany Jimenez Diaz caminando con maletín" },
-    { "src": "/assets/img/galeria/trayectoria.webp", "w": 850, "h": 994, "alt": "Retrato ejecutivo de Dany Jimenez Diaz" },
-    { "src": "/assets/img/galeria/contacto.webp", "w": 1400, "h": 788, "alt": "Dany Jimenez Diaz atendiendo a clientes desde su escritorio" },
-    { "src": "/assets/img/galeria/retrato.webp", "w": 900, "h": 900, "alt": "Retrato profesional de Dany Jimenez Diaz" },
-    { "src": "/assets/img/galeria/dawo-dany.webp", "w": 1254, "h": 1254, "alt": "Dany Jimenez Diaz, Fundador & Broker de DAWO Inmobiliaria" },
-    { "src": "/assets/img/galeria/wealth-momentum.webp", "w": 990, "h": 900, "alt": "Dany Jimenez Diaz en su escritorio" },
-    { "src": "/assets/img/galeria/lumify-dany.webp", "w": 1004, "h": 890, "alt": "Dany Jimenez Diaz, Lumify Soluciones Digitales" }
+    { "src": "/assets/img/galeria/trayectoria.webp", "w": 850, "h": 1062, "alt": "Retrato ejecutivo de Dany Jimenez Diaz en una oficina corporativa" },
+    { "src": "/assets/img/galeria/portada.webp", "w": 1536, "h": 1024, "alt": "Dany Jimenez Diaz frente a una residencia moderna en Lima" },
+    { "src": "/assets/img/galeria/inmobiliaria.webp", "w": 1500, "h": 844, "alt": "Dany Jimenez Diaz saliendo de un edificio corporativo" },
+    { "src": "/assets/img/galeria/retrato.webp", "w": 900, "h": 720, "alt": "Retrato profesional de Dany Jimenez Diaz" },
+    { "src": "/assets/img/galeria/contacto.webp", "w": 1400, "h": 788, "alt": "Dany Jimenez Diaz atendiendo a clientes desde su oficina" }
   ]
 }
