@@ -368,61 +368,31 @@
     .method-cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;margin-top:clamp(32px,4vw,56px);padding-top:28px;border-top:1px solid var(--line)}
     .method-cta p{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.1}
 
-    /* Ecosystem orbit */
+    /* Proyectos */
     .eco{background:var(--ink);color:#fff;overflow:hidden}
-    .eco-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,4.5vw,72px);align-items:center}
-    .orbit{position:relative;width:min(100%,500px);aspect-ratio:1;margin-inline:auto}
-    .orbit-main{position:absolute;inset:16%;border-radius:50%;overflow:hidden;background:var(--ink-2);isolation:isolate}
-    .orbit-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.2);transition:opacity 1s var(--ease),transform 2s var(--ease)}
-    .orbit-main img.on{opacity:1;transform:none}
-    .orbit-progress{position:absolute;inset:12.5%;width:75%;height:75%;transform:rotate(-90deg);overflow:visible}
-    .orbit-progress circle{fill:none;stroke-width:.6}
-    .orbit-progress .track{stroke:rgba(255,255,255,.14)}
-    .orbit-progress .bar{stroke:var(--orange);stroke-width:1;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
-    .orbit.run .orbit-progress .bar{animation:fillring var(--dur,6s) linear forwards}
-    .orbit.paused .orbit-progress .bar{animation-play-state:paused}
-    @keyframes fillring{to{stroke-dashoffset:0}}
-    .orbit-text{position:absolute;inset:0;width:100%;height:100%;animation:spin 60s linear infinite;pointer-events:none}
-    .orbit-text text{fill:rgba(255,255,255,.38);font-family:var(--sans);font-size:2.9px;font-weight:600;letter-spacing:1.1px}
     @keyframes spin{to{transform:rotate(360deg)}}
-    .orbit-nodes{position:absolute;inset:0;transform:rotate(var(--rot,0deg));transition:transform 1.4s var(--ease-io)}
-    .orbit-node{--a:0deg;position:absolute;left:50%;top:50%;width:20%;margin:-10% 0 0 -10%;aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;border-radius:50%;transform:rotate(var(--a)) translate(236%) rotate(calc(-1 * var(--a) - var(--rot,0deg)));transition:transform 1.4s var(--ease-io)}
-    .orbit-node .ring{display:block;width:100%;height:100%;border-radius:50%;padding:3px;border:1px solid rgba(255,255,255,.25);transition:transform .6s var(--ease),border-color .5s}
-    .orbit-node img{width:100%;height:100%;border-radius:50%;object-fit:cover;filter:grayscale(1) brightness(.7);transition:filter .6s}
-    .orbit-node b{position:absolute;left:50%;top:100%;transform:translate(-50%,10px);white-space:nowrap;font-size:.66rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45);transition:color .4s}
-    .orbit-node:hover img{filter:grayscale(.2)}
-    .orbit-node.on .ring{border-color:var(--orange);transform:scale(1.12)}
-    .orbit-node.on img{filter:none}
-    .orbit-node.on b{color:#fff}
-    .orbit-count{position:absolute;right:2%;bottom:4%;font-family:var(--serif);font-size:1rem;color:rgba(255,255,255,.45)}
-    .orbit-count strong{font-weight:400;font-size:3rem;line-height:1;color:#fff;font-style:italic}
-    .eco-panels{display:grid}
-    .eco-panel{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(28px);transition:opacity .6s var(--ease),transform .9s var(--ease),visibility 0s .9s}
-    .eco-panel.on{opacity:1;visibility:visible;transform:none;transition:opacity .9s var(--ease) .3s,transform 1.1s var(--ease) .3s,visibility 0s}
-    .eco-kicker{font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--orange-soft)}
-    .eco-panel h3{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,4.2vw,3.9rem);line-height:1.02;letter-spacing:-.02em;margin-top:18px}
-    .eco-tagline{font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,2.2vw,1.9rem);line-height:1.2;color:var(--orange);margin-top:16px}
-    .eco-panel .copy{color:var(--muted-d);font-size:1.04rem;margin-top:18px;max-width:520px}
-    .eco-id{display:flex;align-items:center;gap:16px}
-    .eco-logo{width:56px;height:56px;flex:none;border-radius:14px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
-    .eco-status{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:8px 16px 8px 14px;border:1px solid var(--line-d);border-radius:999px;font-size:.84rem;font-weight:600}
-    .eco-status span{order:-1;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45)}
-    .eco-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#3ecf8e}
-    .eco-status.dev::before{background:var(--orange-soft)}
-    .eco-power{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:.84rem;font-weight:600}
-    .eco-power span::before{content:"— ";color:var(--orange)}
-    .eco-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-    .eco-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
-    .eco-tab{position:relative;text-align:left;padding:16px 0 0;border:0;background:none;color:rgba(255,255,255,.45);cursor:pointer;font-weight:600;font-size:.84rem;transition:color .4s}
-    .eco-tab small{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:1rem;color:rgba(255,255,255,.3)}
-    .eco-tab::before,.eco-tab::after{content:"";position:absolute;left:0;top:0;height:1px;width:100%;background:rgba(255,255,255,.15)}
-    .eco-tab::after{background:var(--orange);height:2px;top:-.5px;transform-origin:left;transform:scaleX(0)}
-    .eco-tab:hover,.eco-tab[aria-selected="true"]{color:#fff}
-    .eco-tab[aria-selected="true"] small{color:var(--orange-soft)}
-    .eco-tab[aria-selected="true"]::after{transform:scaleX(1)}
-    .eco-stage.run .eco-tab[aria-selected="true"]::after{animation:filltab var(--dur,6s) linear forwards}
-    .eco-stage.paused .eco-tab::after{animation-play-state:paused}
-    @keyframes filltab{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    .proj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);align-items:stretch}
+    .proj{display:flex;flex-direction:column;background:var(--ink-2);border:1px solid var(--line-d);border-radius:14px;overflow:hidden;box-shadow:0 22px 44px -30px rgba(0,0,0,.8);transition:transform .7s var(--ease),border-color .5s,box-shadow .7s var(--ease)}
+    .proj:hover{transform:translateY(-6px);border-color:rgba(242,106,27,.5);box-shadow:0 34px 60px -30px rgba(0,0,0,.9)}
+    .proj-media{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;background:var(--ink-3);cursor:zoom-in;overflow:hidden}
+    .proj-media img{display:block;width:100%;height:100%;object-fit:contain}
+    .proj-zoom{position:absolute;right:14px;top:14px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(17,17,16,.78);color:#fff;opacity:0;transform:scale(.8);transition:opacity .4s,transform .6s var(--ease)}
+    .proj-zoom svg{width:18px;height:18px}
+    .proj:hover .proj-zoom,.proj-media:focus-visible .proj-zoom{opacity:1;transform:none}
+    .proj-body{display:flex;flex-direction:column;flex:1;padding:clamp(20px,2vw,28px)}
+    .proj-top{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+    .proj-kicker{font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--orange-soft)}
+    .proj-status{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid var(--line-d);border-radius:999px;font-size:.74rem;font-weight:600;color:rgba(255,255,255,.85)}
+    .proj-status::before{content:"";width:6px;height:6px;border-radius:50%;background:#3ecf8e}
+    .proj-status.launch::before{background:var(--orange-soft)}
+    .proj h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,2.4vw,2.4rem);line-height:1.05;letter-spacing:-.01em;margin-top:14px}
+    .proj .copy{color:var(--muted-d);font-size:.98rem;line-height:1.6;margin-top:12px}
+    .proj-foot{margin-top:auto;padding-top:24px}
+    .proj-access{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+    .proj-access svg{width:15px;height:15px;color:var(--orange-soft)}
+    .proj .btn{width:100%;padding:0 22px}
+    .proj .btn svg{width:19px;height:19px}
+    .proj .btn:hover svg{transform:none}
 
     /* International */
     .intl-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,4.5vw,72px);align-items:start}
@@ -678,7 +648,7 @@
       .footer-top{grid-template-columns:1fr 1fr}
     }
     @media (max-width:900px){
-      .head,.profile,.dawo-grid,.eco-stage,.intl-grid,.faq-grid,.contact-grid{grid-template-columns:1fr}
+      .head,.profile,.dawo-grid,.intl-grid,.faq-grid,.contact-grid{grid-template-columns:1fr}
       .hero{height:auto;min-height:100svh}
       .hero-figure{right:auto;left:50%;transform:translateX(-50%);top:calc(var(--header) + 8px);bottom:auto;height:min(60svh,640px)}
       .hero-figure img{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 98%);mask-image:linear-gradient(180deg,#000 62%,transparent 98%)}
@@ -691,7 +661,8 @@
       .calc,.faq-side{position:relative;top:auto}
       .media-grid{grid-template-columns:1fr 1fr}
       .media-grid .reel:last-child{grid-column:1/-1;aspect-ratio:16/10}
-      .orbit{width:min(84%,500px)}
+      .proj-grid{grid-template-columns:1fr;max-width:540px;margin-inline:auto}
+      .proj-zoom{opacity:1;transform:none}
       .d-list{grid-template-columns:1fr}
       .props.has-items,.video-grid.has-videos{grid-template-columns:1fr 1fr}
       .news{grid-template-columns:1fr 1fr}
@@ -728,9 +699,7 @@
       .sec{padding:48px 0}
       .profile-photo{max-width:340px}
       .dawo-photo{max-width:380px;margin-inline:auto;width:100%}
-      .eco-tabs{gap:8px}
-      .eco-tab{font-size:.74rem}
-      .eco-actions .btn,.dawo-ctas .btn{flex:1 1 100%}
+      .dawo-ctas .btn{flex:1 1 100%}
       .calc-out{grid-template-columns:1fr}
       .calc-out div,.calc-out div + div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-left:0;border-bottom:1px solid var(--line-d)}
       .calc-out span{margin-top:0}
@@ -772,6 +741,8 @@
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></symbol>
     <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 004.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.24-.64.8-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></symbol>
+    <symbol id="i-group" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><path d="M15.5 5.2a3 3 0 010 5.6M18 14.4c1.6.7 2.7 2.3 3 4.6"/></g></symbol>
+    <symbol id="i-channel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l6 4V6L7 10H4z"/><path d="M17 9a4 4 0 010 6M19.5 6.5a7.5 7.5 0 010 11"/></g></symbol>
     <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></g></symbol>
     <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></symbol>
     <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3a7 7 0 01-3.8-1.2v6.1c0 3.4-2.4 5.8-5.7 5.8a5.7 5.7 0 01-5.8-5.7c0-3.4 2.8-6 6.4-5.6v3.2c-1.6-.4-3.2.6-3.2 2.4 0 1.4 1.1 2.5 2.6 2.5 1.6 0 2.6-1 2.6-3.2V3h3z"/></symbol>
@@ -989,62 +960,63 @@
       </div>
     </section>
 
-    <!-- ECOSISTEMA -->
+    <!-- PROYECTOS -->
     <section class="sec eco" id="ecosistema" aria-labelledby="eco-title">
       <div class="wrap">
         <div class="head">
           <div>
-            <p class="label fade"><b>05</b> Ecosistema</p>
-            <h2 class="h2 sw" id="eco-title" data-split>Tres marcas. <i>Una sola misión:</i> hacer crecer tu patrimonio.</h2>
+            <p class="label fade"><b>05</b> Proyectos</p>
+            <h2 class="h2 sw" id="eco-title" data-split>Mis <i>proyectos.</i></h2>
           </div>
-          <p class="lede fade">No trabajas con un asesor aislado. Trabajas con un ecosistema que une tecnología, innovación y negocio inmobiliario, diseñado para llevarte a tu siguiente nivel.</p>
+          <p class="lede fade">Desarrollando iniciativas que conectan personas, impulsan negocios y generan nuevas oportunidades.</p>
         </div>
 
-        <div class="eco-stage" id="ecoStage">
-          <div class="orbit fade" id="orbit">
-            <svg class="orbit-text" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="orbitPath" d="M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs><text><textPath href="#orbitPath">DANY JIMENEZ DIAZ ✦ TECNOLOGÍA ✦ INNOVACIÓN ✦ NEGOCIOS ✦ INMOBILIARIA ✦ PATRIMONIO ✦</textPath></text></svg>
-            <svg class="orbit-progress" viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="49" pathLength="100"/><circle class="bar" cx="50" cy="50" r="49" pathLength="100"/></svg>
-            <div class="orbit-main">
-              <img class="on" src="/assets/img/logo-vibra.webp" width="640" height="640" loading="lazy" decoding="async" alt="Logo de VIBRA">
-              <img src="/assets/img/logo-lumify.webp" width="640" height="640" loading="lazy" decoding="async" alt="Logo de LUMIFY">
-              <img src="/assets/img/logo-dawo.webp" width="640" height="640" loading="lazy" decoding="async" alt="Logo de DAWO Inmobiliaria">
+        <div class="proj-grid" id="projects">
+          <article class="proj fade" style="--d:0s">
+            <button class="proj-media" type="button" data-i="0" aria-label="Ampliar flyer de VIBRA" data-cursor="Ampliar">
+              <img src="/assets/img/proyectos/vibra-640.webp" srcset="/assets/img/proyectos/vibra-640.webp 640w, /assets/img/proyectos/vibra.webp 1122w" sizes="(max-width: 900px) min(540px, 92vw), 31vw" width="1122" height="1402" loading="lazy" decoding="async" alt="Flyer de VIBRA: Conecta, planea y vive experiencias reales. App en lanzamiento, con Dany Jimenez Diaz">
+              <span class="proj-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+            <div class="proj-body">
+              <div class="proj-top"><span class="proj-kicker">Conexiones y experiencias</span><span class="proj-status launch">En lanzamiento</span></div>
+              <h3>VIBRA</h3>
+              <p class="copy">Una plataforma digital en etapa de lanzamiento que busca conectar personas afines, descubrir planes espontáneos y compartir experiencias auténticas. Una nueva forma de conectar y disfrutar la vida.</p>
+              <div class="proj-foot">
+                <p class="proj-access"><svg aria-hidden="true"><use href="#i-group"/></svg>Grupo de WhatsApp</p>
+                <a class="btn" href="https://chat.whatsapp.com/KUCFwpUR0g7Jko8d21lRAd" target="_blank" rel="noopener" aria-label="Únete a la comunidad: Grupo de WhatsApp de VIBRA (se abre en una pestaña nueva)"><svg aria-hidden="true"><use href="#i-wa"/></svg>Únete a la comunidad</a>
+              </div>
             </div>
-            <div class="orbit-nodes" id="orbitNodes">
-              <button class="orbit-node on" type="button" style="--a:-50deg" data-i="0" aria-label="Ver VIBRA"><span class="ring"><img src="/assets/img/logo-vibra.webp" alt="" loading="lazy"></span><b>Vibra</b></button>
-              <button class="orbit-node" type="button" style="--a:70deg" data-i="1" aria-label="Ver LUMIFY"><span class="ring"><img src="/assets/img/logo-lumify.webp" alt="" loading="lazy"></span><b>Lumify</b></button>
-              <button class="orbit-node" type="button" style="--a:190deg" data-i="2" aria-label="Ver DAWO Inmobiliaria"><span class="ring"><img src="/assets/img/logo-dawo.webp" alt="" loading="lazy"></span><b>DAWO</b></button>
+          </article>
+          <article class="proj fade" style="--d:0.08s">
+            <button class="proj-media" type="button" data-i="1" aria-label="Ampliar flyer de DAWO" data-cursor="Ampliar">
+              <img src="/assets/img/proyectos/dawo-640.webp" srcset="/assets/img/proyectos/dawo-640.webp 640w, /assets/img/proyectos/dawo.webp 1122w" sizes="(max-width: 900px) min(540px, 92vw), 31vw" width="1122" height="1402" loading="lazy" decoding="async" alt="Flyer de DAWO Inmobiliaria: Soluciones inmobiliarias integrales en Lima Metropolitana, con Dany Jimenez Diaz">
+              <span class="proj-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+            <div class="proj-body">
+              <div class="proj-top"><span class="proj-kicker">Soluciones inmobiliarias</span><span class="proj-status">En operación</span></div>
+              <h3>DAWO</h3>
+              <p class="copy">Soluciones inmobiliarias integrales especializadas en compra, venta, alquiler, valorización y análisis de mercado de propiedades. Estrategia comercial y acompañamiento profesional en Lima Metropolitana.</p>
+              <div class="proj-foot">
+                <p class="proj-access"><svg aria-hidden="true"><use href="#i-channel"/></svg>Canal oficial de WhatsApp</p>
+                <a class="btn btn-line on-dark" href="https://whatsapp.com/channel/0029VbA1eoXCnA7qZuZbox1h" target="_blank" rel="noopener" aria-label="Explora oportunidades inmobiliarias: Canal oficial de WhatsApp de DAWO (se abre en una pestaña nueva)"><svg aria-hidden="true"><use href="#i-wa"/></svg>Explora oportunidades inmobiliarias</a>
+              </div>
             </div>
-            <div class="orbit-count" aria-hidden="true"><strong id="orbitNum">01</strong> / 03</div>
-          </div>
-
-          <div class="fade" style="--d:.12s">
-            <div class="eco-panels">
-              <article class="eco-panel on" id="eco-p0" role="tabpanel" aria-labelledby="eco-t0">
-                <div class="eco-id"><img class="eco-logo" src="/assets/img/logo-vibra.webp" width="640" height="640" loading="lazy" decoding="async" alt="Logo oficial de VIBRA"><span class="eco-kicker">Tecnología e innovación social</span></div>
-                <h3>VIBRA</h3>
-                <p class="copy">Plataforma digital que conecta personas, intereses y experiencias, impulsando nuevas formas de interacción social mediante tecnología e inteligencia artificial.</p>
-                <p class="eco-status dev"><span>Estado</span>En desarrollo</p>
-              </article>
-              <article class="eco-panel" id="eco-p1" role="tabpanel" aria-labelledby="eco-t1" aria-hidden="true">
-                <div class="eco-id"><img class="eco-logo" src="/assets/img/logo-lumify.webp" width="640" height="640" loading="lazy" decoding="async" alt="Logo oficial de LUMIFY"><span class="eco-kicker">Tecnología y soluciones digitales</span></div>
-                <h3>LUMIFY</h3>
-                <p class="copy">Ecosistema de soluciones digitales enfocado en desarrollo web, inteligencia artificial, automatización y transformación digital para profesionales, emprendedores y empresas.</p>
-                <p class="eco-status"><span>Estado</span>En operación</p>
-              </article>
-              <article class="eco-panel" id="eco-p2" role="tabpanel" aria-labelledby="eco-t2" aria-hidden="true">
-                <div class="eco-id"><img class="eco-logo" src="/assets/img/logo-dawo.webp" width="640" height="640" loading="lazy" decoding="async" alt="Logo oficial de DAWO Inmobiliaria"><span class="eco-kicker">Sector inmobiliario y tecnología</span></div>
-                <h3>DAWO Inmobiliaria</h3>
-                <p class="copy">Plataforma inmobiliaria especializada en comercialización de propiedades, marketing estratégico, gestión de compradores y soluciones tecnológicas aplicadas al sector inmobiliario.</p>
-                <p class="eco-status"><span>Estado</span>En operación</p>
-                <div class="eco-actions"><a class="btn" href="https://dawoinmobiliaria.com/" target="_blank" rel="noopener">Visitar dawoinmobiliaria.com <svg><use href="#i-arrow"/></svg></a></div>
-              </article>
+          </article>
+          <article class="proj fade" style="--d:0.16s">
+            <button class="proj-media" type="button" data-i="2" aria-label="Ampliar flyer de LUMIFY" data-cursor="Ampliar">
+              <img src="/assets/img/proyectos/lumify-640.webp" srcset="/assets/img/proyectos/lumify-640.webp 640w, /assets/img/proyectos/lumify.webp 1122w" sizes="(max-width: 900px) min(540px, 92vw), 31vw" width="1122" height="1402" loading="lazy" decoding="async" alt="Flyer de LUMIFY Soluciones Digitales: Soluciones integrales para emprendedores y empresas, con Dany Jimenez Diaz">
+              <span class="proj-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+            <div class="proj-body">
+              <div class="proj-top"><span class="proj-kicker">Soluciones digitales</span><span class="proj-status">En operación</span></div>
+              <h3>LUMIFY</h3>
+              <p class="copy">Impulsamos a emprendedores y empresas mediante asesorías de negocios, liderazgo, marketing estratégico, publicidad digital, desarrollo web y transformación digital.</p>
+              <div class="proj-foot">
+                <p class="proj-access"><svg aria-hidden="true"><use href="#i-group"/></svg>Grupo de WhatsApp</p>
+                <a class="btn" href="https://chat.whatsapp.com/L31QCmaHuaj2bJefKzS77W" target="_blank" rel="noopener" aria-label="Únete a nuestra comunidad: Grupo de WhatsApp de LUMIFY (se abre en una pestaña nueva)"><svg aria-hidden="true"><use href="#i-wa"/></svg>Únete a nuestra comunidad</a>
+              </div>
             </div>
-            <div class="eco-tabs" role="tablist" aria-label="Marcas del ecosistema">
-              <button class="eco-tab" id="eco-t0" role="tab" aria-selected="true" aria-controls="eco-p0" data-i="0" type="button"><small>01</small>Vibra</button>
-              <button class="eco-tab" id="eco-t1" role="tab" aria-selected="false" aria-controls="eco-p1" data-i="1" type="button" tabindex="-1"><small>02</small>Lumify</button>
-              <button class="eco-tab" id="eco-t2" role="tab" aria-selected="false" aria-controls="eco-p2" data-i="2" type="button" tabindex="-1"><small>03</small>DAWO</button>
-            </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1357,6 +1329,6 @@
 
   <a class="wa" id="wa" data-wa="Hola Dany, vi tu sitio web y me gustaría una asesoría inmobiliaria." href="https://wa.me/51960865950" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
-  <script src="/assets/js/main.js?v=2026120201" defer></script>
+  <script src="/assets/js/main.js?v=2026120202" defer></script>
 </body>
 </html>

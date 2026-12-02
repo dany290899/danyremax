@@ -130,38 +130,29 @@
     });
   }
 
-  /* ---------- Ecosystem orbit ---------- */
+  /* ---------- Lightbox (galería y proyectos) ---------- */
+  const lightbox = (() => {
+    const dlg = $('#lightbox'); if (!dlg) return { open() {} };
+    const img = $('img', dlg), cap = $('figcaption', dlg), pad = n => String(n).padStart(2, '0');
+    let items = [], idx = 0;
+    const show = i => { idx = (i + items.length) % items.length; const it = items[idx]; img.src = it.src; img.alt = it.alt; cap.textContent = `${pad(idx + 1)} / ${pad(items.length)} — ${it.alt}`; };
+    const go = d => { if (items.length > 1) show(idx + d); };
+    $('.lb-prev', dlg).addEventListener('click', () => go(-1));
+    $('.lb-next', dlg).addEventListener('click', () => go(1));
+    $('.lb-close', dlg).addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+    let x0 = null;
+    dlg.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    dlg.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); x0 = null; });
+    return { open(list, i) { items = list; show(i); if (!dlg.open) dlg.showModal(); } };
+  })();
+
+  /* ---------- Proyectos: ampliar flyer ---------- */
   (() => {
-    const stage = $('#ecoStage'), orbit = $('#orbit'), nodesWrap = $('#orbitNodes'), num = $('#orbitNum');
-    const nodes = $$('.orbit-node', stage), tabs = $$('.eco-tab', stage), panels = $$('.eco-panel', stage), imgs = $$('.orbit-main img', orbit);
-    const DUR = 6000, ACTIVE = -50, angles = nodes.map(n => parseFloat(n.style.getPropertyValue('--a')));
-    let cur = 0, rot = 0, timer = null, start = 0, left = DUR, paused = false, inView = false;
-    stage.style.setProperty('--dur', DUR + 'ms');
-    const restart = () => { [orbit, stage].forEach(x => x.classList.remove('run')); void orbit.offsetWidth; if (!reduce) [orbit, stage].forEach(x => x.classList.add('run')); };
-    const schedule = ms => { clearTimeout(timer); left = ms; start = Date.now(); if (!paused && inView && !reduce) timer = setTimeout(() => show((cur + 1) % nodes.length), ms); };
-    const show = i => {
-      rot += (((ACTIVE - angles[i]) - rot) % 360 + 540) % 360 - 180; cur = i;
-      nodesWrap.style.setProperty('--rot', rot + 'deg');
-      nodes.forEach((n, k) => n.classList.toggle('on', k === i));
-      imgs.forEach((m, k) => m.classList.toggle('on', k === i));
-      panels.forEach((p, k) => { p.classList.toggle('on', k === i); p.setAttribute('aria-hidden', String(k !== i)); p.inert = k !== i; });
-      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
-      num.textContent = String(i + 1).padStart(2, '0');
-      restart(); schedule(DUR);
-    };
-    const pause = () => { if (paused) return; paused = true; clearTimeout(timer); left -= Date.now() - start; orbit.classList.add('paused'); stage.classList.add('paused'); };
-    const resume = () => { if (!paused) return; paused = false; orbit.classList.remove('paused'); stage.classList.remove('paused'); schedule(Math.max(400, left)); };
-    [...nodes, ...tabs].forEach(b => b.addEventListener('click', () => show(+b.dataset.i)));
-    tabs.forEach((t, k) => t.addEventListener('keydown', e => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (d) { e.preventDefault(); const n = (k + d + tabs.length) % tabs.length; show(n); tabs[n].focus(); }
-    }));
-    panels.forEach((p, k) => { p.inert = k !== 0; });
-    stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pause(); });
-    stage.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') resume(); });
-    stage.addEventListener('focusin', pause);
-    stage.addEventListener('focusout', e => { if (!stage.contains(e.relatedTarget)) resume(); });
-    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView && !paused) { restart(); schedule(DUR); } else clearTimeout(timer); }, { threshold: .3 }).observe(stage);
+    const btns = $$('#projects .proj-media');
+    const list = btns.map(b => { const im = $('img', b); return { src: im.srcset.split(', ').pop().split(' ')[0], alt: im.alt }; });
+    btns.forEach((b, i) => b.addEventListener('click', () => lightbox.open(list, i)));
   })();
 
   /* ---------- Tools: tabs ---------- */
@@ -324,24 +315,13 @@
     } catch { /* keep empty state */ }
   }
 
-  // Gallery + lightbox
+  // Gallery
   function renderGallery(items) {
     const grid = $('#gallery'); if (!items.length) return;
-    const dlg = $('#lightbox'), img = $('img', dlg), cap = $('figcaption', dlg);
-    let idx = 0;
-    const open = i => { idx = (i + items.length) % items.length; img.src = items[idx].src; img.alt = items[idx].alt; cap.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')} — ${items[idx].alt}`; if (!dlg.open) dlg.showModal(); };
-    grid.replaceChildren(...items.map((g, i) => el('button', { class: 'g-item fade', type: 'button', style: `--d:${(i % 4) * .05}s`, 'aria-label': `Ampliar: ${g.alt}`, 'data-cursor': 'Ampliar', onclick: () => open(i) },
+    grid.replaceChildren(...items.map((g, i) => el('button', { class: 'g-item fade', type: 'button', style: `--d:${(i % 4) * .05}s`, 'aria-label': `Ampliar: ${g.alt}`, 'data-cursor': 'Ampliar', onclick: () => lightbox.open(items, i) },
       el('img', { src: g.src, alt: g.alt, width: g.w, height: g.h, loading: 'lazy', decoding: 'async',
         ...(g.w >= 900 ? { srcset: `${g.src.replace(/\.webp$/, '-640.webp')} 640w, ${g.src} ${g.w}w`, sizes: '(max-width: 900px) 50vw, 33vw' } : {}) }))));
     observe(grid);
-    $('.lb-prev', dlg).addEventListener('click', () => open(idx - 1));
-    $('.lb-next', dlg).addEventListener('click', () => open(idx + 1));
-    $('.lb-close', dlg).addEventListener('click', () => dlg.close());
-    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener('keydown', e => { if (e.key === 'ArrowRight') open(idx + 1); if (e.key === 'ArrowLeft') open(idx - 1); });
-    let x0 = null;
-    dlg.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-    dlg.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) open(idx + (dx < 0 ? 1 : -1)); x0 = null; });
   }
 
   // Video library (click-to-load embeds)
