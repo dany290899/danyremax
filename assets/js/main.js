@@ -331,7 +331,8 @@
     let idx = 0;
     const open = i => { idx = (i + items.length) % items.length; img.src = items[idx].src; img.alt = items[idx].alt; cap.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')} — ${items[idx].alt}`; if (!dlg.open) dlg.showModal(); };
     grid.replaceChildren(...items.map((g, i) => el('button', { class: 'g-item fade', type: 'button', style: `--d:${(i % 4) * .05}s`, 'aria-label': `Ampliar: ${g.alt}`, 'data-cursor': 'Ampliar', onclick: () => open(i) },
-      el('img', { src: g.src, alt: g.alt, width: g.w, height: g.h, loading: 'lazy', decoding: 'async' }))));
+      el('img', { src: g.src, alt: g.alt, width: g.w, height: g.h, loading: 'lazy', decoding: 'async',
+        ...(g.w >= 900 ? { srcset: `${g.src.replace(/\.webp$/, '-640.webp')} 640w, ${g.src} ${g.w}w`, sizes: '(max-width: 900px) 50vw, 33vw' } : {}) }))));
     observe(grid);
     $('.lb-prev', dlg).addEventListener('click', () => open(idx - 1));
     $('.lb-next', dlg).addEventListener('click', () => open(idx + 1));
