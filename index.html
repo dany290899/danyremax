@@ -401,6 +401,12 @@
     .eco-panel h3{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,4.2vw,3.9rem);line-height:1.02;letter-spacing:-.02em;margin-top:18px}
     .eco-tagline{font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,2.2vw,1.9rem);line-height:1.2;color:var(--orange);margin-top:16px}
     .eco-panel .copy{color:var(--muted-d);font-size:1.04rem;margin-top:18px;max-width:520px}
+    .eco-id{display:flex;align-items:center;gap:16px}
+    .eco-logo{width:56px;height:56px;flex:none;border-radius:14px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+    .eco-status{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:8px 16px 8px 14px;border:1px solid var(--line-d);border-radius:999px;font-size:.84rem;font-weight:600}
+    .eco-status span{order:-1;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+    .eco-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#3ecf8e}
+    .eco-status.dev::before{background:var(--orange-soft)}
     .eco-power{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:.84rem;font-weight:600}
     .eco-power span::before{content:"— ";color:var(--orange)}
     .eco-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -984,22 +990,22 @@
             <p class="label fade"><b>05</b> Ecosistema</p>
             <h2 class="h2 sw" id="eco-title" data-split>Tres marcas. <i>Una sola misión:</i> hacer crecer tu patrimonio.</h2>
           </div>
-          <p class="lede fade">No trabajas con un asesor aislado. Trabajas con un ecosistema que vende, educa e innova, diseñado para llevarte a tu siguiente nivel.</p>
+          <p class="lede fade">No trabajas con un asesor aislado. Trabajas con un ecosistema que une tecnología, innovación y negocio inmobiliario, diseñado para llevarte a tu siguiente nivel.</p>
         </div>
 
         <div class="eco-stage" id="ecoStage">
           <div class="orbit fade" id="orbit">
-            <svg class="orbit-text" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="orbitPath" d="M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs><text><textPath href="#orbitPath">DANY JIMENEZ DIAZ ✦ INMOBILIARIA ✦ INVERSIÓN ✦ EDUCACIÓN ✦ TECNOLOGÍA ✦ PATRIMONIO ✦</textPath></text></svg>
+            <svg class="orbit-text" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="orbitPath" d="M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs><text><textPath href="#orbitPath">DANY JIMENEZ DIAZ ✦ TECNOLOGÍA ✦ INNOVACIÓN ✦ NEGOCIOS ✦ INMOBILIARIA ✦ PATRIMONIO ✦</textPath></text></svg>
             <svg class="orbit-progress" viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="49" pathLength="100"/><circle class="bar" cx="50" cy="50" r="49" pathLength="100"/></svg>
             <div class="orbit-main">
-              <img class="on" src="/assets/img/dawo-dany.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Dany Jimenez Diaz, Fundador &amp; Broker de DAWO Inmobiliaria">
-              <img src="/assets/img/wealth-momentum.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Dany Jimenez Diaz en Wealth Momentum" style="object-position:55% 30%">
-              <img src="/assets/img/lumify-dany.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Dany Jimenez Diaz, Lumify Soluciones Digitales">
+              <img class="on" src="/assets/img/logo-vibra.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Logo de VIBRA">
+              <img src="/assets/img/logo-lumify.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Logo de LUMIFY">
+              <img src="/assets/img/logo-dawo.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Logo de DAWO Inmobiliaria">
             </div>
             <div class="orbit-nodes" id="orbitNodes">
-              <button class="orbit-node on" type="button" style="--a:-50deg" data-i="0" aria-label="Ver DAWO Inmobiliaria"><span class="ring"><img src="/assets/img/dawo-dany.webp" alt="" loading="lazy" style="object-position:28% 18%"></span><b>DAWO</b></button>
-              <button class="orbit-node" type="button" style="--a:70deg" data-i="1" aria-label="Ver Wealth Momentum"><span class="ring"><img src="/assets/img/wealth-momentum.webp" alt="" loading="lazy" style="object-position:55% 25%"></span><b>Wealth</b></button>
-              <button class="orbit-node" type="button" style="--a:190deg" data-i="2" aria-label="Ver Lumify"><span class="ring"><img src="/assets/img/lumify-dany.webp" alt="" loading="lazy" style="object-position:70% 22%"></span><b>Lumify</b></button>
+              <button class="orbit-node on" type="button" style="--a:-50deg" data-i="0" aria-label="Ver VIBRA"><span class="ring"><img src="/assets/img/logo-vibra.webp" alt="" loading="lazy"></span><b>Vibra</b></button>
+              <button class="orbit-node" type="button" style="--a:70deg" data-i="1" aria-label="Ver LUMIFY"><span class="ring"><img src="/assets/img/logo-lumify.webp" alt="" loading="lazy"></span><b>Lumify</b></button>
+              <button class="orbit-node" type="button" style="--a:190deg" data-i="2" aria-label="Ver DAWO Inmobiliaria"><span class="ring"><img src="/assets/img/logo-dawo.webp" alt="" loading="lazy"></span><b>DAWO</b></button>
             </div>
             <div class="orbit-count" aria-hidden="true"><strong id="orbitNum">01</strong> / 03</div>
           </div>
@@ -1007,34 +1013,29 @@
           <div class="fade" style="--d:.12s">
             <div class="eco-panels">
               <article class="eco-panel on" id="eco-p0" role="tabpanel" aria-labelledby="eco-t0">
-                <span class="eco-kicker">Inmobiliaria · Fundador &amp; Broker</span>
-                <h3>DAWO Inmobiliaria</h3>
-                <p class="eco-tagline">Tu propiedad merece una estrategia.</p>
-                <p class="copy">No publicamos propiedades: las posicionamos. Marketing de alto impacto, tecnología y negociación experta para vender más rápido y al precio correcto.</p>
-                <div class="eco-power"><span>Estrategia</span><span>Marketing</span><span>Cierre</span></div>
-                <div class="eco-actions"><a class="btn" href="https://dawoinmobiliaria.com/" target="_blank" rel="noopener">Conoce DAWO <svg><use href="#i-arrow"/></svg></a></div>
+                <div class="eco-id"><img class="eco-logo" src="/assets/img/logo-vibra.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Logo oficial de VIBRA"><span class="eco-kicker">Tecnología e innovación social</span></div>
+                <h3>VIBRA</h3>
+                <p class="copy">Plataforma digital que conecta personas, intereses y experiencias, impulsando nuevas formas de interacción social mediante tecnología e inteligencia artificial.</p>
+                <p class="eco-status dev"><span>Estado</span>En desarrollo</p>
               </article>
               <article class="eco-panel" id="eco-p1" role="tabpanel" aria-labelledby="eco-t1" aria-hidden="true">
-                <span class="eco-kicker">Comunidad · Educación financiera</span>
-                <h3>Wealth Momentum</h3>
-                <p class="eco-tagline">La riqueza no se improvisa: se construye.</p>
-                <p class="copy">Una comunidad para quienes deciden dejar de sobrevivir y empezar a construir patrimonio. Mentalidad, finanzas y fundamentos de negocio aplicados a la vida real.</p>
-                <div class="eco-power"><span>Mentalidad</span><span>Finanzas</span><span>Crecimiento</span></div>
-                <div class="eco-actions"><a class="btn" data-wa="Hola Dany, quiero saber más sobre Wealth Momentum." href="https://wa.me/51960865950" target="_blank" rel="noopener">Quiero ser parte <svg><use href="#i-arrow"/></svg></a></div>
+                <div class="eco-id"><img class="eco-logo" src="/assets/img/logo-lumify.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Logo oficial de LUMIFY"><span class="eco-kicker">Tecnología y soluciones digitales</span></div>
+                <h3>LUMIFY</h3>
+                <p class="copy">Ecosistema de soluciones digitales enfocado en desarrollo web, inteligencia artificial, automatización y transformación digital para profesionales, emprendedores y empresas.</p>
+                <p class="eco-status"><span>Estado</span>En operación</p>
               </article>
               <article class="eco-panel" id="eco-p2" role="tabpanel" aria-labelledby="eco-t2" aria-hidden="true">
-                <span class="eco-kicker">Soluciones digitales</span>
-                <h3>Lumify</h3>
-                <p class="eco-tagline">Tecnología que trabaja mientras tú creces.</p>
-                <p class="copy">Herramientas digitales, automatización y asesorías flash para que tu negocio venda más, responda más rápido y escale sin perder el control.</p>
-                <div class="eco-power"><span>Tecnología</span><span>Estrategia</span><span>Negocios digitales</span></div>
-                <div class="eco-actions"><a class="btn" data-wa="Hola Dany, quiero impulsar mi negocio con Lumify." href="https://wa.me/51960865950" target="_blank" rel="noopener">Impulsa tu negocio <svg><use href="#i-arrow"/></svg></a></div>
+                <div class="eco-id"><img class="eco-logo" src="/assets/img/logo-dawo.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Logo oficial de DAWO Inmobiliaria"><span class="eco-kicker">Sector inmobiliario y tecnología</span></div>
+                <h3>DAWO Inmobiliaria</h3>
+                <p class="copy">Plataforma inmobiliaria especializada en comercialización de propiedades, marketing estratégico, gestión de compradores y soluciones tecnológicas aplicadas al sector inmobiliario.</p>
+                <p class="eco-status"><span>Estado</span>En operación</p>
+                <div class="eco-actions"><a class="btn" href="https://dawoinmobiliaria.com/" target="_blank" rel="noopener">Visitar dawoinmobiliaria.com <svg><use href="#i-arrow"/></svg></a></div>
               </article>
             </div>
             <div class="eco-tabs" role="tablist" aria-label="Marcas del ecosistema">
-              <button class="eco-tab" id="eco-t0" role="tab" aria-selected="true" aria-controls="eco-p0" data-i="0" type="button"><small>01</small>DAWO</button>
-              <button class="eco-tab" id="eco-t1" role="tab" aria-selected="false" aria-controls="eco-p1" data-i="1" type="button" tabindex="-1"><small>02</small>Wealth Momentum</button>
-              <button class="eco-tab" id="eco-t2" role="tab" aria-selected="false" aria-controls="eco-p2" data-i="2" type="button" tabindex="-1"><small>03</small>Lumify</button>
+              <button class="eco-tab" id="eco-t0" role="tab" aria-selected="true" aria-controls="eco-p0" data-i="0" type="button"><small>01</small>Vibra</button>
+              <button class="eco-tab" id="eco-t1" role="tab" aria-selected="false" aria-controls="eco-p1" data-i="1" type="button" tabindex="-1"><small>02</small>Lumify</button>
+              <button class="eco-tab" id="eco-t2" role="tab" aria-selected="false" aria-controls="eco-p2" data-i="2" type="button" tabindex="-1"><small>03</small>DAWO</button>
             </div>
           </div>
         </div>
