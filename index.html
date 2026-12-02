@@ -262,7 +262,8 @@
     .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
     .hero-bar{position:absolute;left:0;right:0;bottom:0;z-index:3;background:rgba(17,17,16,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line-d)}
     .hero-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-    .hero-bar strong{color:#fff;font-weight:600}
+    .hero-bar strong{color:#fff;font-weight:600;transition:color .4s}
+    .hero-bar .wrap > a:first-child:hover strong{color:var(--orange-soft)}
     .scroll-ind{display:flex;align-items:center;gap:12px}
     .scroll-ind i{position:relative;width:1px;height:28px;background:rgba(255,255,255,.2);overflow:hidden}
     .scroll-ind i::after{content:"";position:absolute;left:0;top:-100%;width:1px;height:100%;background:var(--orange);animation:drop 2s var(--ease-io) infinite}
@@ -776,12 +777,12 @@
       <a href="#perfil">Perfil <small>01</small></a>
       <a href="#dawo">DAWO <small>02</small></a>
       <a href="#propiedades">Propiedades <small>04</small></a>
-      <a href="#ecosistema">Proyectos <small>05</small></a>
-      <a href="#herramientas">Herramientas <small>06</small></a>
-      <a href="#mercado">Mercado <small>07</small></a>
-      <a href="#galeria">Galería y videos <small>08</small></a>
-      <a href="#agenda">Agenda <small>10</small></a>
-      <a href="#contacto">Contacto <small>11</small></a>
+      <a href="#ecosistema">Proyectos <small>06</small></a>
+      <a href="#herramientas">Herramientas <small>07</small></a>
+      <a href="#mercado">Mercado <small>09</small></a>
+      <a href="#galeria">Galería <small>10</small></a>
+      <a href="#agenda">Agenda <small>12</small></a>
+      <a href="#contacto">Contacto <small>13</small></a>
     </nav>
     <div>
       <a class="btn" data-wa="Hola Dany, vi tu sitio web y me gustaría conversar contigo." href="https://wa.me/51960865950" target="_blank" rel="noopener">Escríbeme por WhatsApp <svg><use href="#i-arrow"/></svg></a>
@@ -810,7 +811,7 @@
       </div>
       <div class="hero-bar fade" style="--d:1.2s">
         <div class="wrap">
-          <span>Fundador &amp; Broker — <strong>DAWO Inmobiliaria</strong></span>
+          <a href="#ecosistema">Proyectos — <strong>DAWO · VIBRA · LUMIFY</strong></a>
           <a class="scroll-ind hb-mid" href="#perfil"><i></i> Desliza</a>
           <div class="socials">
             <a href="https://www.instagram.com/danyjimenezdiaz/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
@@ -941,7 +942,7 @@
       <div class="wrap">
         <div class="head">
           <div>
-            <p class="label fade"><b>—</b> Método</p>
+            <p class="label fade"><b>05</b> Método</p>
             <h2 class="h2 sw" id="metodo-title" data-split>Cuatro pasos. <i>Cero improvisación.</i></h2>
           </div>
           <p class="lede fade">Siempre sabrás en qué etapa estás, qué sigue y qué decisión te toca tomar.</p>
@@ -965,7 +966,7 @@
       <div class="wrap">
         <div class="head">
           <div>
-            <p class="label fade"><b>05</b> Proyectos</p>
+            <p class="label fade"><b>06</b> Proyectos</p>
             <h2 class="h2 sw" id="eco-title" data-split>Mis <i>proyectos.</i></h2>
           </div>
           <p class="lede fade">Desarrollando iniciativas que conectan personas, impulsan negocios y generan nuevas oportunidades.</p>
@@ -1025,7 +1026,7 @@
     <section class="sec" id="invertir" aria-labelledby="invertir-title">
       <div class="wrap intl-grid">
         <div>
-          <p class="label fade"><b>06</b> Inversión internacional</p>
+          <p class="label fade"><b>07</b> Inversión internacional</p>
           <h2 class="h2 sw" id="invertir-title" data-split>¿Vives fuera del Perú? <i>Invierte en Lima</i> sin viajar.</h2>
           <p class="lede fade" style="margin-top:18px">Peruanos en Estados Unidos, España, Italia, Chile o Argentina, y extranjeros que ven en Lima una oportunidad, compran, venden y alquilan con un proceso remoto, transparente y seguro.</p>
           <div class="intl-list">
@@ -1042,7 +1043,7 @@
         </div>
 
         <div class="calc fade" style="--d:.1s" id="herramientas" aria-labelledby="tools-title">
-          <p class="label"><b>06</b> Herramientas</p>
+          <p class="label"><b>—</b> Herramientas</p>
           <h3 id="tools-title">Decide con números.</h3>
           <p>Simuladores referenciales para evaluar una inversión o un crédito antes de dar el siguiente paso.</p>
           <div class="tool-tabs" role="tablist" aria-label="Herramientas inmobiliarias" style="margin-top:24px">
@@ -1087,7 +1088,7 @@
       <div class="wrap">
         <div class="head">
           <div>
-            <p class="label fade"><b>—</b> Dónde trabajo</p>
+            <p class="label fade"><b>08</b> Dónde trabajo</p>
             <h2 class="h2 sw" id="distritos-title" data-split>Lima, distrito por <i>distrito.</i></h2>
           </div>
           <p class="lede fade">Cada zona tiene su propio perfil de comprador, de inquilino y de precio. Elegir bien el distrito es la primera decisión de una buena inversión.</p>
@@ -1111,7 +1112,7 @@
       <div class="wrap">
         <div class="head">
           <div>
-            <p class="label fade"><b>07</b> Mercado</p>
+            <p class="label fade"><b>09</b> Mercado</p>
             <h2 class="h2 sw" id="mercado-title" data-split>Lo que está moviendo <i>el mercado.</i></h2>
           </div>
           <p class="lede fade">Noticias recientes del mercado inmobiliario peruano, seleccionadas automáticamente de medios especializados y generales. Cada nota enlaza a su fuente original.</p>
@@ -1126,7 +1127,7 @@
       <div class="wrap">
         <div class="head">
           <div>
-            <p class="label fade"><b>08</b> Galería</p>
+            <p class="label fade"><b>10</b> Galería</p>
             <h2 class="h2 sw" id="galeria-title" data-split>En <i>imagen.</i></h2>
           </div>
           <p class="lede fade">Retratos y escenas profesionales para prensa, alianzas y presentaciones.</p>
@@ -1136,11 +1137,11 @@
     </section>
 
     <!-- VIDEOTECA -->
-    <section class="sec" id="media" aria-labelledby="media-title" style="padding-top:0">
+    <section class="sec" id="media" aria-labelledby="media-title" style="padding-top:0" hidden>
       <div class="wrap">
         <div class="head">
           <div>
-            <p class="label fade"><b>09</b> Videoteca</p>
+            <p class="label fade"><b>—</b> Videoteca</p>
             <h2 class="h2 sw" id="media-title" data-split>Mercado, propiedades y negocios, <i>en video.</i></h2>
           </div>
           <p class="lede fade">Recorridos, análisis y mentalidad de negocio. Contenido para decidir mejor antes de comprar, vender o invertir.</p>
@@ -1180,7 +1181,7 @@
     <section class="sec faq" id="faq" aria-labelledby="faq-title">
       <div class="wrap faq-grid">
         <div class="faq-side">
-          <p class="label fade"><b>—</b> Preguntas frecuentes</p>
+          <p class="label fade"><b>11</b> Preguntas frecuentes</p>
           <h2 class="h2 sw" id="faq-title" data-split style="margin-top:18px">Lo que más me <i>preguntan.</i></h2>
           <p class="lede fade" style="margin-top:22px">¿Tu duda no está aquí? Escríbeme: respondo personalmente.</p>
           <a class="btn fade" style="margin-top:30px" data-wa="Hola Dany, tengo una consulta inmobiliaria." href="https://wa.me/51960865950" target="_blank" rel="noopener">Hacer una pregunta <svg><use href="#i-arrow"/></svg></a>
@@ -1200,7 +1201,7 @@
     <section class="sec agenda" id="agenda" aria-labelledby="agenda-title">
       <div class="wrap agenda-grid">
         <div>
-          <p class="label fade"><b>10</b> Agenda</p>
+          <p class="label fade"><b>12</b> Agenda</p>
           <h2 class="h2 sw" id="agenda-title" data-split style="margin-top:18px">Reserva una <i>reunión.</i></h2>
           <p class="lede fade" style="margin-top:22px">Elige día y horario. La solicitud llega directo a mi agenda comercial en DAWO y te confirmo por WhatsApp.</p>
           <ul class="agenda-points fade">
@@ -1240,7 +1241,7 @@
     <!-- CONTACTO -->
     <section class="sec contact" id="contacto" aria-labelledby="contacto-title">
       <div class="wrap">
-        <p class="label fade"><b>11</b> Contacto</p>
+        <p class="label fade"><b>13</b> Contacto</p>
         <h2 class="h2 sw" id="contacto-title" data-split style="margin-top:18px">Hablemos de tu próximo <i>movimiento.</i></h2>
         <div class="contact-grid">
           <div>
@@ -1312,7 +1313,7 @@
           <img src="/assets/img/logo-claro.webp" width="1000" height="281" loading="lazy" alt="Dany Jimenez Diaz" style="width:210px">
           <p>Desarrollo inmobiliario, inversiones y negocios en Lima, Perú. Fundador &amp; Broker de DAWO Inmobiliaria.</p>
         </div>
-        <div><h4>Explorar</h4><ul><li><a href="#perfil">Perfil</a></li><li><a href="#dawo">DAWO Inmobiliaria</a></li><li><a href="#propiedades">Propiedades</a></li><li><a href="#herramientas">Herramientas</a></li><li><a href="#mercado">Mercado</a></li><li><a href="#agenda">Agenda</a></li></ul></div>
+        <div><h4>Explorar</h4><ul><li><a href="#perfil">Perfil</a></li><li><a href="#dawo">DAWO Inmobiliaria</a></li><li><a href="#propiedades">Propiedades</a></li><li><a href="#ecosistema">Proyectos</a></li><li><a href="#herramientas">Herramientas</a></li><li><a href="#mercado">Mercado</a></li><li><a href="#agenda">Agenda</a></li></ul></div>
         <div><h4>Distritos</h4><ul><li><a href="#distritos">Miraflores</a></li><li><a href="#distritos">San Isidro</a></li><li><a href="#distritos">Santiago de Surco</a></li><li><a href="#distritos">Barranco</a></li><li><a href="#distritos">La Molina</a></li></ul></div>
         <div><h4>Contacto</h4><ul><li><a href="https://wa.me/51960865950" target="_blank" rel="noopener">+51 960 865 950</a></li><li><a href="https://dawoinmobiliaria.com/" target="_blank" rel="noopener">dawoinmobiliaria.com</a></li><li><a href="https://www.instagram.com/danyjimenezdiaz/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@danyjimenezdiaz" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.facebook.com/danyjimenezdiaz" target="_blank" rel="noopener">Facebook</a></li></ul></div>
       </div>
@@ -1329,6 +1330,6 @@
 
   <a class="wa" id="wa" data-wa="Hola Dany, vi tu sitio web y me gustaría una asesoría inmobiliaria." href="https://wa.me/51960865950" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
-  <script src="/assets/js/main.js?v=2026120202" defer></script>
+  <script src="/assets/js/main.js?v=2026120203" defer></script>
 </body>
 </html>

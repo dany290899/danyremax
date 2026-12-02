@@ -300,8 +300,9 @@
       const op = { sale: 'Venta', rent: 'Alquiler' };
       grid.replaceChildren(...rows.map((p, i) => {
         const imgs = (p.property_images || []).sort((a, b) => (b.is_cover - a.is_cover) || (a.position - b.position));
-        const area = p.area_built || p.area_total;
-        const specs = [p.bedrooms && `${p.bedrooms} dorm.`, p.bathrooms && `${p.bathrooms} baños`, area && `${Math.round(area).toLocaleString('es-PE')} m²`].filter(Boolean).join(' · ');
+        const m2 = n => `${Math.round(n).toLocaleString('es-PE')} m²`;
+        const specs = [p.bedrooms && `${p.bedrooms} dorm.`, p.bathrooms && `${p.bathrooms} baños`,
+          p.area_built && `${m2(p.area_built)} construidos`, p.area_total && `${m2(p.area_total)} de terreno`].filter(Boolean).join(' · ');
         return el('a', { class: 'prop fade', href: d.catalogo || 'https://dawoinmobiliaria.com/', target: '_blank', rel: 'noopener', style: `--d:${i * .06}s`, 'data-cursor': 'Ver' },
           el('div', { class: 'prop-img' }, imgs[0] ? el('img', { src: imgs[0].public_url, alt: imgs[0].alt_text || p.title, loading: 'lazy', decoding: 'async' }) : null,
             el('span', { class: 'prop-tag', text: [op[p.operation] || p.operation, p.property_type].filter(Boolean).join(' · ') })),
@@ -351,6 +352,7 @@
       return card;
     }));
     grid.classList.add('has-videos');
+    $('#media').hidden = false;
     observe(grid);
   }
 
